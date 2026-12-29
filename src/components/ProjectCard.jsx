@@ -8,7 +8,6 @@ export default function ProjectCard({
   techs = [], status = "done",
   link = "#",
   github = "#",
-  fit = "cover",
   privateRepo = false,
   index = 0,
 }) {
@@ -39,22 +38,15 @@ export default function ProjectCard({
     >
       {/* ── Image ── */}
       <div
-        style={{ position: "relative", height: "210px", background: "#DDEEFF", overflow: "hidden" }}
+        style={{ position: "relative", aspectRatio: "16 / 9", flexShrink: 0, background: "#eef4fb", overflow: "hidden", borderBottom: "1px solid #e8edf5" }}
         onClick={() => slug && navigate(`/projects/${slug}`)}
       >
         {!imgError ? (
-          <motion.img
+          <img
             src={image}
             alt={title}
             onError={() => setImgError(true)}
-            whileHover={{ scale: 1.06 }}
-            transition={{ duration: 0.5 }}
-            style={{
-              width: "100%", height: "100%",
-              objectFit: fit, objectPosition: "top center",
-              padding: fit === "contain" ? "14px" : 0,
-              boxSizing: "border-box",
-            }}
+            style={{ display: "block", width: "100%", height: "100%", objectFit: "contain" }}
           />
         ) : (
           <div style={{
@@ -66,22 +58,31 @@ export default function ProjectCard({
             </span>
           </div>
         )}
+      </div>
 
-        {/* Gradient overlay */}
-        <div style={{
-          position: "absolute", inset: 0,
-          background: "linear-gradient(to top, rgba(6,15,32,0.15) 0%, transparent 40%)",
-          pointerEvents: "none",
-        }} />
-
-        {/* Status badge */}
-        <div style={{ position: "absolute", top: "12px", right: "12px" }}>
+      {/* ── Body ── */}
+      <div style={{
+        display: "flex", flexDirection: "column", flex: 1,
+        padding: "20px 20px 18px",
+      }}>
+        {/* Badges */}
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
+          <span style={{
+            fontSize: "0.62rem", fontWeight: 700,
+            padding: "4px 10px", borderRadius: "6px",
+            background: "#060F20",
+            color: "#7BBFDE",
+            border: "1px solid rgba(123,191,222,0.3)",
+            letterSpacing: "0.05em",
+            textTransform: "uppercase",
+          }}>
+            {cat}
+          </span>
           <span style={{
             display: "flex", alignItems: "center", gap: "5px",
             fontSize: "0.65rem", fontWeight: 800,
             padding: "5px 11px", borderRadius: "8px",
             letterSpacing: "0.06em",
-            boxShadow: "0 2px 8px rgba(6,15,32,0.15)",
             ...(status === "done"
               ? { background: "#ffffff", color: "#15803d", border: "1px solid #86efac" }
               : { background: "#ffffff", color: "#e0457b", border: "1px solid #FFB3CF" }
@@ -98,28 +99,6 @@ export default function ProjectCard({
           </span>
         </div>
 
-        {/* Category badge */}
-        <div style={{ position: "absolute", top: "12px", left: "12px" }}>
-          <span style={{
-            fontSize: "0.62rem", fontWeight: 700,
-            padding: "4px 10px", borderRadius: "6px",
-            background: "rgba(6,15,32,0.7)",
-            color: "#7BBFDE",
-            backdropFilter: "blur(4px)",
-            border: "1px solid rgba(123,191,222,0.3)",
-            letterSpacing: "0.05em",
-            textTransform: "uppercase",
-          }}>
-            {cat}
-          </span>
-        </div>
-      </div>
-
-      {/* ── Body ── */}
-      <div style={{
-        display: "flex", flexDirection: "column", flex: 1,
-        padding: "20px 20px 18px",
-      }}>
         <h3 style={{
           fontSize: "0.98rem", fontWeight: 800,
           color: "#060F20",

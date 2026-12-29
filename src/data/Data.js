@@ -4,6 +4,22 @@ import inveneoProjectImg from "../assets/inveneoProjectImg.png";
 import adminproProjectimg from "../assets/adminproProjectimg.png";
 import projetAnalyseDeDonneImg from "../assets/projetAnalyseDeDonneImg.png";
 import ITCommunityIMG from "../assets/ITCommunityIMG.png";
+import habitflowImg from "../assets/habitflow-preview.png";
+import sirhImg from "../assets/sirh-preview.png";
+import sirhPipelineImg from "../assets/sirh-pipeline.png";
+import sirhConnexionImg from "../assets/sirh-connexion.png";
+import sirhClarificationImg from "../assets/sirh-clarification.png";
+import sirhResultatsImg from "../assets/sirh-resultats.png";
+import sirhVerificationImg from "../assets/sirh-verification.png";
+import sirhImportCvImg from "../assets/sirh-import-cv.png";
+import sirhLinkedinImg from "../assets/sirh-linkedin.png";
+import sirhUseCaseImg from "../assets/sirh-use-case.png";
+import sirhArchitectureImg from "../assets/sirh-architecture.png";
+import sirhRechercheImg from "../assets/sirh-recherche-hybride.png";
+import sirhRegistreImg from "../assets/sirh-registre.png";
+import sirhGrafanaImg from "../assets/sirh-grafana.png";
+import sirhDatabaseImg from "../assets/sirh-database.png";
+import sirhTestsImg from "../assets/sirh-tests.png";
 
 // ─── EXPERIENCE ────────────────────────────────────────────────────────────────
 export const EXPERIENCE = [
@@ -104,9 +120,83 @@ export const EDUCATION = [
 // ─── PROJECTS ─────────────────────────────────────────────────────────────────
 export const PROJECTS = [
   {
+    slug: "sirh-intelligent",
+    image: sirhImg,
+    cat: "Projet académique ",
+    title: "SIRH Intelligent – Recherche et Matching de Talents",
+    desc: "Plateforme de recherche de talents qui analyse les CV et profils LinkedIn, puis justifie chaque correspondance par des extraits du document source. Projet collaboratif de 9 personnes : j'ai pris en charge les workflows CI/CD, les images Docker et leur livraison.",
+    techs: ["GitHub Actions", "Docker", "SonarCloud", "Next.js", "Spring Boot", "FastAPI", "PostgreSQL", "pgvector"],
+    status: "done",
+    github: "#",
+    link: "#",
+    // ── Détails ─────────────────────────────────────────────────
+    type: "Projet académique",
+    periode: "Octobre 2026 – Décembre 2026",
+    entreprise: "EMSI Marrakech",
+    description_longue: "SIRH Intelligent regroupe les CV et les profils LinkedIn dans une base de talents. Le conseiller formule sa demande en langage naturel, consulte les profils proposés et ouvre les extraits qui justifient chaque correspondance.",
+    problematique: "Comment retrouver les profils pertinents tout en permettant au conseiller de vérifier chaque critère dans le document source ?",
+    solution: "Une plateforme en trois services (Next.js, Spring Boot, FastAPI) sur PostgreSQL et pgvector, avec une recherche hybride (SQL et vectorielle) et une chaîne CI/CD GitHub Actions publiant des images Docker.",
+    fonctionnalites: [
+      {
+        titre: "Import et analyse de CV",
+        desc: "Dépôt d'un PDF, traitement asynchrone et structuration des emplois, stages, projets et compétences avec leur provenance."
+      },
+      {
+        titre: "Enrichissement LinkedIn",
+        desc: "Collecte de profils via Apify, historique des collectes et déduplication."
+      },
+      {
+        titre: "Recherche intelligente",
+        desc: "Requête en langage naturel, distinction entre critères obligatoires et préférences, clarification des demandes ambiguës."
+      },
+      {
+        titre: "Preuves vérifiables",
+        desc: "Chaque résultat renvoie aux passages du profil qui attestent les critères."
+      },
+      {
+        titre: "Supervision",
+        desc: "Métriques et tableaux de bord avec Prometheus et Grafana."
+      },
+    ],
+    architecture: {
+      frontend: "Next.js 16, React 19, TypeScript",
+      backend: "Spring Boot 3.5 (Java 21) et service IA FastAPI (Python 3.13)",
+      database: "PostgreSQL 16 + pgvector, migrations Flyway",
+      auth: "JWT, Spring Security, protection CSRF",
+      integrations: "Apify, OpenRouter, GitHub Actions, GHCR, SonarCloud",
+    },
+    mes_contributions: [
+      "Préparation des workflows CI/CD GitHub Actions pour le frontend, le backend et le service IA (lint, tests, analyse SonarCloud)",
+      "Construction des images Docker des trois services et publication sur GitHub Container Registry",
+      "Smoke test vérifiant le démarrage et les échanges entre les services",
+      "Orchestration locale avec Docker Compose (réseau interne, volumes, contrôles de santé)",
+      "Préparation du manifeste Kubernetes pour le déploiement",
+    ],
+    difficultes: [
+      "Saturation du disque au build à cause des dépendances GPU de PyTorch : passage à la distribution CPU",
+    ],
+    gallery: [
+      sirhImg,
+      sirhConnexionImg,
+      sirhClarificationImg,
+      sirhResultatsImg,
+      sirhVerificationImg,
+      sirhImportCvImg,
+      sirhLinkedinImg,
+      sirhUseCaseImg,
+      sirhArchitectureImg,
+      sirhRechercheImg,
+      sirhPipelineImg,
+      sirhRegistreImg,
+      sirhGrafanaImg,
+      sirhDatabaseImg,
+      sirhTestsImg,
+    ],
+  },
+  {
     slug: "inveneo-devops",
     image: inveneoProjectImg,
-    cat: "Stage PFA · DevOps & Mobile",
+    cat: "Stage PFA ",
     title: "Application Mobile de Supervision DevOps",
     desc: "Application mobile de supervision DevOps centralisée pour le suivi en temps réel des pipelines CI/CD via des connecteurs GitHub, Jenkins et SonarQube, avec notifications push en temps réel et écrans personnalisables.",
     techs: ["Spring Boot", "JPA/Hibernate", "React Native", "Expo", "Jenkins", "SonarQube", "Firebase Cloud Messaging", "REST API"],
@@ -163,7 +253,60 @@ export const PROJECTS = [
     ],
     gallery: [inveneoProjectImg],
   },
+
   {
+    slug: "habitflow",
+    image: habitflowImg,
+    cat: "Projet académique ",
+    title: "HabitFlow – Suivi des Habitudes",
+    desc: "Application mobile Android de suivi des habitudes : objectifs, rappels, notifications push, bilan de progression et badges. Flutter, API REST Spring Boot et PostgreSQL, réalisée en équipe de 4.",
+    techs: ["Flutter", "Spring Boot", "PostgreSQL", "JWT", "Flyway", "REST API", "OpenAPI"],
+    status: "done",
+    github: "https://github.com/dihifatima/HabitFlowProject", 
+    // ── Détails ─────────────────────────────────────────────────
+    type: "Projet académique",
+    periode: "2026", // à vérifier
+    entreprise: "EMSI Marrakech",
+    description_longue: "HabitFlow est une application mobile Android qui aide à créer et suivre ses habitudes. L'utilisateur définit des objectifs, enregistre ses réalisations, reçoit des rappels et visualise sa progression.",
+    problematique: "Comment aider un utilisateur à rester régulier dans ses habitudes et à mesurer ses progrès dans le temps ?",
+    solution: "Une application Flutter connectée à une API REST Spring Boot sécurisée par JWT, avec une base PostgreSQL versionnée par Flyway.",
+    fonctionnalites: [
+      {
+        titre: "Habitudes et objectifs",
+        desc: "Création d'habitudes, catégories personnelles, objectifs et saisie des réalisations."
+      },
+      {
+        titre: "Rappels et notifications",
+        desc: "Rappels par habitude, notifications push et préférences configurables."
+      },
+      {
+        titre: "Progression et badges",
+        desc: "Tableau de bord, historique et badges attribués selon les séries réussies."
+      },
+      {
+        titre: "Authentification",
+        desc: "Inscription avec activation de compte, connexion JWT ou Google, réinitialisation du mot de passe."
+      },
+      {
+        titre: "Administration",
+        desc: "Gestion des clients, des rôles et des catégories, avec statistiques."
+      },
+    ],
+    architecture: {
+      frontend: "Flutter (Android)",
+      backend: "Spring Boot — API REST documentée avec OpenAPI/Swagger",
+      database: "PostgreSQL 15, migrations Flyway",
+      auth: "JWT, connexion Google, gestion des rôles",
+      integrations: "Notifications push",
+    },
+    // Gardez uniquement ce que VOUS avez réalisé
+    mes_contributions: [
+      "Participation à la conception et au développement en équipe de 4",
+    ],
+    difficultes: [],
+    gallery: [habitflowImg],
+  },
+    {
     slug: "adminpro",
     image: adminproProjectimg,
     cat: "Projet de Fin d'Études",
@@ -332,55 +475,7 @@ export const PROJECTS = [
     ],
     gallery: [ITCommunityIMG],
   },
-  {
-    slug: "app-dermatologique",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80",
-    cat: "Application Mobile & IA",
-    title: "App Dermatologique Android",
-    desc: "Application Android pour le suivi de l'état de la peau avec module IA pour prédiction du type de peau via API REST et Machine Learning.",
-    techs: ["Android Java", "Spring Boot", "PostgreSQL", "Retrofit", "Machine Learning"],
-    status: "wip",
-    github: "#",
-    link: "#",
-    // ── Détails ─────────────────────────────────────────────────
-    type: "Projet personnel",
-    periode: "En cours",
-    entreprise: "Projet personnel",
-    description_longue: "Application Android en cours de développement pour le suivi et l'analyse de l'état de la peau. Elle intègre un module d'intelligence artificielle pour prédire le type de peau et recommander des soins personnalisés.",
-    problematique: "Le suivi de l'état de la peau nécessite généralement des consultations médicales fréquentes et coûteuses. Une application mobile pourrait permettre un suivi autonome et personnalisé.",
-    solution: "Application Android avec un backend Spring Boot hébergeant un modèle de Machine Learning pour l'analyse d'images de peau. L'utilisateur peut photographier sa peau et recevoir une analyse et des recommandations personnalisées.",
-    fonctionnalites: [
-      {
-        titre: "Analyse IA de la peau",
-        desc: "Module de Machine Learning pour prédire le type de peau et détecter des anomalies à partir de photos."
-      },
-      {
-        titre: "Suivi personnalisé",
-        desc: "Historique des analyses et suivi de l'évolution de l'état de la peau dans le temps."
-      },
-      {
-        titre: "Recommandations personnalisées",
-        desc: "Suggestions de soins adaptées au type de peau et aux problèmes détectés."
-      },
-    ],
-    architecture: {
-      frontend: "Android Java — application native Android",
-      backend: "Spring Boot — API REST + hébergement du modèle ML",
-      database: "PostgreSQL — stockage des données utilisateur et historiques",
-      integrations: "Retrofit (HTTP Android), modèle ML (TensorFlow/Scikit-learn)",
-      auth: "Authentification utilisateur",
-    },
-    mes_contributions: [
-      "Développement de l'application Android avec Java",
-      "Création du backend Spring Boot avec exposition du modèle ML via API REST",
-      "Intégration Retrofit pour la communication Android/API",
-      "Entraînement et intégration du modèle de prédiction",
-    ],
-    difficultes: [
-      "Projet en cours — optimisation des performances du modèle ML sur données limitées",
-    ],
-    gallery: [],
-  },
+  
 ];
 
 // ─── CERTIFICATIONS ───────────────────────────────────────────────────────────

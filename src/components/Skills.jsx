@@ -8,7 +8,7 @@ const SKILL_CATEGORIES = [
   {
     title: "Frontend",
     color: "#7BBFDE",
-    icon: "🖥️",
+  
     skills: [
       { name: "React",        icon: `${D}/react/react-original.svg` },
       { name: "Next.js",      icon: `${D}/nextjs/nextjs-original.svg` },
@@ -25,7 +25,7 @@ const SKILL_CATEGORIES = [
   {
     title: "Backend & Architecture",
     color: "#FF6B9D",
-    icon: "⚙️",
+ 
     skills: [
       { name: "Java",             icon: `${D}/java/java-original.svg` },
       { name: "Spring Boot",      icon: `${D}/spring/spring-original.svg` },
@@ -41,7 +41,7 @@ const SKILL_CATEGORIES = [
   {
     title: "Bases de données",
     color: "#7BBFDE",
-    icon: "🗄️",
+   
     skills: [
       { name: "MySQL",       icon: `${D}/mysql/mysql-original.svg` },
       { name: "PostgreSQL",  icon: `${D}/postgresql/postgresql-original.svg` },
@@ -53,7 +53,7 @@ const SKILL_CATEGORIES = [
   {
     title: "DevOps & Cloud",
     color: "#FFB3CF",
-    icon: "🚀",
+  
     skills: [
       { name: "Docker",          icon: `${D}/docker/docker-original.svg` },
       { name: "Kubernetes",      icon: `${D}/kubernetes/kubernetes-plain.svg` },
@@ -69,7 +69,7 @@ const SKILL_CATEGORIES = [
   {
     title: "IA & Data Science",
     color: "#c084fc",
-    icon: "🤖",
+   
     skills: [
       { name: "Machine Learning", icon: null },
       { name: "Deep Learning",    icon: null },
@@ -84,7 +84,7 @@ const SKILL_CATEGORIES = [
   {
     title: "Outils & Méthodes",
     color: "#34d399",
-    icon: "🛠️",
+  
     skills: [
       { name: "Git",          icon: `${D}/git/git-original.svg` },
       { name: "GitHub",       icon: `${D}/github/github-original.svg` },
@@ -100,7 +100,6 @@ const SKILL_CATEGORIES = [
   {
     title: "Modélisation & Méthodes",
     color: "#fb923c",
-    icon: "📐",
     skills: [
       { name: "UML",         icon: null },
       { name: "Merise",      icon: null },
